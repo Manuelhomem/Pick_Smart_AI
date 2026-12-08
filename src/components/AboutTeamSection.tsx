@@ -36,8 +36,9 @@ export function AboutTeamSection() {
                 Empreendedorismo e Inovação I no ISCTE
               </span>
               , quando o Grupo B20 identificou um padrão comum: horas perdidas
-              entre dezenas de lojas, surpresas com portes no checkout e
-              dificuldade em distinguir avaliações genuínas de ruído manipulado.
+              entre dezenas de lojas, surpresas com portes na finalização da
+              compra e dificuldade em distinguir avaliações genuínas de ruído
+              manipulado.
             </p>
             <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
               O nosso propósito é devolver tempo, poupança e confiança aos
@@ -116,14 +117,14 @@ export function AboutTeamSection() {
             <div
               role="group"
               aria-label="Filtrar equipa por área de curso"
-              className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-xl self-start md:self-auto"
+              className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl self-start md:self-auto max-w-full"
             >
               {(['ALL', 'MATD', 'DSA', 'TDA'] as const).map((code) => (
                 <button
                   key={code}
                   type="button"
                   onClick={() => setAreaFilter(code)}
-                  className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] ${
                     areaFilter === code
                       ? 'bg-white text-[#0B253A] shadow-sm'
                       : 'text-slate-600 hover:text-[#0B253A]'

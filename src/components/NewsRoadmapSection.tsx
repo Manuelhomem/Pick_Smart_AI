@@ -9,17 +9,26 @@ export function NewsRoadmapSection() {
 
   useEffect(() => {
     if (!selectedArticle) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setSelectedArticle(null);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [selectedArticle]);
 
   return (
-    <section className="py-16 sm:py-20 bg-[#F8FAFC] border-b border-slate-200/80">
+    <section
+      id="novidades"
+      className="py-16 sm:py-20 bg-[#F8FAFC] border-b border-slate-200/80"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-xs sm:text-sm font-semibold text-[#059669] tracking-wide mb-2">
@@ -32,9 +41,50 @@ export function NewsRoadmapSection() {
             Marcos de desenvolvimento e roteiro do Grupo B20.
           </h2>
           <p className="text-base text-slate-600 mt-3 leading-relaxed">
-            Acompanhe a evolução técnica e os próximos passos da fase piloto no
-            ISCTE-IUL.
+            Acompanhe a evolução técnica entre este website institucional, a
+            validação em fase piloto do MVP no ISCTE-IUL e a preparação do
+            lançamento público.
           </p>
+        </div>
+
+        {/* Corporate vs MVP Roadmap Strip */}
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 border-y border-slate-200 py-5">
+          <div className="md:pr-4">
+            <p className="font-mono text-xs font-semibold text-[#059669] tabular-nums">
+              Fase 01 · Concluída
+            </p>
+            <h3 className="font-display text-sm font-bold text-[#0B253A] mt-1">
+              Website Corporativo & Identidade
+            </h3>
+            <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+              Apresentação institucional da marca, proposta de valor, equipa
+              multidisciplinar e lista de acesso antecipado.
+            </p>
+          </div>
+          <div className="md:px-4 md:border-x border-slate-200">
+            <p className="font-mono text-xs font-semibold text-[#0B253A] tabular-nums">
+              Fase 02 · Em Curso (Piloto ISCTE)
+            </p>
+            <h3 className="font-display text-sm font-bold text-[#0B253A] mt-1">
+              MVP da Plataforma PickSmart AI
+            </h3>
+            <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+              Motores de extração ao vivo, cálculo automático de portes em
+              Portugal e auditoria de avaliações em testes com utilizadores.
+            </p>
+          </div>
+          <div className="md:pl-4">
+            <p className="font-mono text-xs font-semibold text-slate-500 tabular-nums">
+              Fase 03 · Próximo Passo
+            </p>
+            <h3 className="font-display text-sm font-bold text-[#0B253A] mt-1">
+              Abertura Gradual & Plano Premium
+            </h3>
+            <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+              Convites por ordem de inscrição na lista de espera, alertas em
+              tempo real e histórico completo de 12 meses.
+            </p>
+          </div>
         </div>
 
         <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">

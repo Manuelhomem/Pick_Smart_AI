@@ -32,9 +32,12 @@ export interface ProductScenario {
   authenticReviewSharePct: number;
   filteredReviewsCount: number;
   totalReviewsAnalyzed: number;
+  sentimentSummary: string;
   explanationTitle: string;
   explanationBody: string;
   keyHighlights: string[];
+  pros: string[];
+  cons: string[];
   specs: {
     label: string;
     value: string;

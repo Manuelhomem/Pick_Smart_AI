@@ -27,13 +27,22 @@ export const PRODUCT_SCENARIOS: ProductScenario[] = [
     authenticReviewSharePct: 94,
     filteredReviewsCount: 118,
     totalReviewsAnalyzed: 1840,
-    explanationTitle: 'Porquê esta recomendação',
+    sentimentSummary:
+      'Sentimento fortemente positivo em isolamento de ruído, conforto prolongado e nitidez de chamadas.',
+    explanationTitle: 'Onde e porquê comprar (recomendação explicada)',
     explanationBody:
       'Embora exista um anúncio com preço base de 309,00 € num vendedor externo, os portes de 18,50 € e o prazo de 9 dias úteis elevam o total para 327,50 €. Na PCDIGA paga 319,90 € finais, recebe em 24h e mantém garantia oficial em Portugal.',
     keyHighlights: [
       'Portes gratuitos incluídos para Portugal Continental com entrega em 24h',
       '118 avaliações suspeitas removidas antes do cálculo da classificação final',
       'Economia de 13% face à média histórica dos últimos 90 dias',
+    ],
+    pros: [
+      'Cancelamento ativo de ruído referência em escritório e viagem',
+      'Autonomia real de 30 horas com carregamento rápido USB-C',
+    ],
+    cons: [
+      'Não dobra totalmente em formato compacto como a geração anterior',
     ],
     specs: [
       { label: 'Cancelamento de Ruído', value: 'Processador HD QN1 + 8 microfones' },
@@ -93,13 +102,22 @@ export const PRODUCT_SCENARIOS: ProductScenario[] = [
     authenticReviewSharePct: 96,
     filteredReviewsCount: 38,
     totalReviewsAnalyzed: 940,
-    explanationTitle: 'Porquê esta recomendação',
+    sentimentSummary:
+      'Sentimento positivo consistente em autonomia de bateria, portabilidade e fluidez de compilação.',
+    explanationTitle: 'Onde e porquê comprar (recomendação explicada)',
     explanationBody:
       'Compara 11 configurações semelhantes com teclado português (PT-PT). Este modelo evita variantes com apenas 8 GB de memória soldada e garante autonomia verificada acima de 10 horas em utilização académica.',
     keyHighlights: [
       'Teclado português (PT-PT) confirmado na ficha técnica oficial',
       'Preço mais baixo dos últimos 6 meses com IVA incluído',
       'Loja com índice de fiabilidade pós-venda de 9,4/10',
+    ],
+    pros: [
+      '16 GB de memória e 1,28 kg ideais para trabalho e deslocação diária',
+      'Ecrã antirreflexo confortável em longas sessões de estudo',
+    ],
+    cons: [
+      'Memória soldada sem possibilidade de expansão futura',
     ],
     specs: [
       { label: 'Processador / Memória', value: '8 Núcleos · 16 GB LPDDR5' },
@@ -159,13 +177,22 @@ export const PRODUCT_SCENARIOS: ProductScenario[] = [
     authenticReviewSharePct: 91,
     filteredReviewsCount: 84,
     totalReviewsAnalyzed: 1180,
-    explanationTitle: 'Porquê esta recomendação',
+    sentimentSummary:
+      'Sentimento positivo em estabilidade térmica e facilidade de limpeza após meses de uso.',
+    explanationTitle: 'Onde e porquê comprar (recomendação explicada)',
     explanationBody:
       'Ao analisar 1.180 avaliações, o nosso filtro detetou campanhas incentivadas noutro modelo concorrente. Esta máquina mantém estabilidade térmica consistente após 12 meses de utilização real.',
     keyHighlights: [
       'Custo total inclui envio expresso segurado em Portugal',
       'Peças de substituição disponíveis em assistência técnica ibérica',
       'Avaliação ajustada de 4,7/5 após remoção de comentários duplicados',
+    ],
+    pros: [
+      'Manómetro frontal ajuda a acertar a extração logo nas primeiras utilizações',
+      'Corpo compacto em aço inoxidável fácil de limpar',
+    ],
+    cons: [
+      'Não integra moinho de grão incorporado',
     ],
     specs: [
       { label: 'Pressão da Bomba', value: '15 Bar (manómetro frontal)' },
@@ -225,13 +252,22 @@ export const PRODUCT_SCENARIOS: ProductScenario[] = [
     authenticReviewSharePct: 95,
     filteredReviewsCount: 29,
     totalReviewsAnalyzed: 780,
-    explanationTitle: 'Porquê esta recomendação',
+    sentimentSummary:
+      'Sentimento positivo elevado em precisão de percurso e autonomia real superior a 10 dias.',
+    explanationTitle: 'Onde e porquê comprar (recomendação explicada)',
     explanationBody:
       'Economiza 64,50 € face ao preço habitual de venda. A análise cruzada confirma precisão de GPS em percursos urbanos e sincronização nativa com iOS e Android sem subscrições ocultas.',
     keyHighlights: [
       'Zero taxas mensais obrigatórias para métricas de saúde e GPS',
       'Vidro de safira resistente a riscos verificado em testes de longa duração',
       'Envio prioritário gratuito incluído no cálculo final',
+    ],
+    pros: [
+      'Bateria até 12 dias e precisão de GPS de dupla banda em cidade',
+      'Caixa em titânio leve com resistência a água até 10 ATM',
+    ],
+    cons: [
+      'Sem função de chamadas autónomas por cartão eSIM',
     ],
     specs: [
       { label: 'Autonomia GPS', value: 'Até 45h contínuas / 12 dias de uso' },
@@ -279,8 +315,8 @@ export const PRODUCT_SCENARIOS: ProductScenario[] = [
 
 export const SOCIAL_PROOF_INDICATORS = [
   {
-    title: '100% Imparcial — Sem Rankings Pagos',
-    detail: 'Nenhuma marca ou loja pode comprar posição de destaque.',
+    title: '100% Imparcial — Sem Posições Pagas',
+    detail: 'Nenhuma marca ou loja pode comprar lugar de destaque na recomendação.',
   },
   {
     title: 'Preço Final com Portes',
@@ -295,7 +331,7 @@ export const SOCIAL_PROOF_INDICATORS = [
 export const SOCIAL_PROOF_CASES: SocialProofCase[] = [
   {
     id: 'caso-sony-xm5',
-    personaTag: 'Comprador Pragmático · 25–45 anos',
+    personaTag: 'Comprador Pragmático (Compra Inteligente) · 25–45 anos',
     personName: 'Diogo Ferreira',
     personRole: 'Gestor de Operações, 34 anos · Lisboa',
     scenarioTitle: 'Caso prático: Auscultadores Sony WH-1000XM5',
@@ -319,7 +355,7 @@ export const SOCIAL_PROOF_CASES: SocialProofCase[] = [
   },
   {
     id: 'caso-pouco-tempo',
-    personaTag: 'Consumidor com Pouco Tempo Livre',
+    personaTag: 'Comprador com Pouco Tempo Livre',
     personName: 'Ana Sofia Mendes',
     personRole: 'Consultora Financeira, 39 anos · Coimbra',
     scenarioTitle: 'Máquina de café expresso para uso diário',
@@ -365,11 +401,11 @@ export const PROJECT_NEWS_ARTICLES: ProjectNewsArticle[] = [
       'Cada oferta inclui verificação técnica e legal visível para proteger o comprador antes do pagamento.',
   },
   {
-    id: 'filtro-anti-review-falsa',
+    id: 'filtro-anti-avaliacao-falsa',
     category: 'Ciência de Dados',
     dateLabel: 'Outubro 2026',
     readTimeLabel: '3 min de leitura',
-    title: 'Filtro Anti-Review Falsa em Testes',
+    title: 'Filtro Anti-Avaliação Falsa em Testes',
     excerpt:
       'Os modelos desenvolvidos pelas equipas MATD e DSA já isolam padrões de comentários repetitivos e picos artificiais de classificação em lojas digitais.',
     bodyParagraphs: [
@@ -427,7 +463,7 @@ export const DIFFERENTIATION_MATRIX: DifferentiationRow[] = [
   {
     criterion: 'Cálculo de custo total',
     staticComparators: 'Mostram preço base sem portes nem taxas de envio',
-    marketplaces: 'Portes variam consoante o vendedor externo na finalização',
+    marketplaces: 'Portes variam consoante o vendedor no carrinho',
     genericAi: 'Sem acesso a preços ao vivo nem custos de envio para PT',
     pickSmart: 'Preço final normalizado com IVA e portes em Portugal',
   },
@@ -436,7 +472,7 @@ export const DIFFERENTIATION_MATRIX: DifferentiationRow[] = [
     staticComparators: 'Sem síntese ou filtro de avaliações manipuladas',
     marketplaces: 'Misturam opiniões de variantes antigas e campanhas pagas',
     genericAi: 'Baseado em conhecimento antigo sem auditoria atualizada',
-    pickSmart: 'Filtro IA anti-review falsa com resumo de prós e contras reais',
+    pickSmart: 'Filtro IA anti-avaliação falsa com resumo de prós e contras reais',
   },
   {
     criterion: 'Segurança da loja',
@@ -474,7 +510,7 @@ export const PRICING_TIERS: PricingTier[] = [
       { label: 'Indicador básico de segurança da loja', included: true },
       { label: 'Comparação lado a lado (até 2 produtos)', included: true },
       {
-        label: 'Auditoria profunda anti-review falsa',
+        label: 'Auditoria profunda anti-avaliação falsa',
         included: false,
         note: 'Resumo básico',
       },
@@ -501,7 +537,7 @@ export const PRICING_TIERS: PricingTier[] = [
       { label: 'Auditoria detalhada de fiabilidade e devoluções', included: true },
       { label: 'Comparação avançada lado a lado (até 5 produtos)', included: true },
       {
-        label: 'Filtro IA anti-review falsa com relatório de confiança',
+        label: 'Filtro IA anti-avaliação falsa com relatório de confiança',
         included: true,
       },
       { label: 'Alertas ilimitados de preço-alvo por e-mail', included: true },
@@ -646,6 +682,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'Modelo de Negócio & Transparência',
     question: 'Como funciona o modelo de negócio e como garantem a imparcialidade?',
     answer:
-      'A PickSmart AI opera num modelo híbrido transparente: acesso gratuito (Freemium) para pesquisas essenciais e plano Premium indicativo de 2,99 €/mês para utilizadores frequentes que pretendem alertas ilimitados, filtro profundo anti-review falsa e monitorização contínua. Nenhuma loja pode pagar para melhorar a sua posição no algoritmo; eventuais ligações de afiliação são sempre identificadas e nunca alteram a ordenação.',
+      'A PickSmart AI opera num modelo híbrido transparente: acesso gratuito (Freemium) para pesquisas essenciais e plano Premium indicativo de 2,99 €/mês para utilizadores frequentes que pretendem alertas ilimitados, filtro profundo anti-avaliação falsa e monitorização contínua. Nenhuma loja pode pagar para melhorar a sua posição no algoritmo; eventuais ligações de afiliação são sempre identificadas e nunca alteram a ordenação.',
   },
 ];

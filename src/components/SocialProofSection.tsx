@@ -14,7 +14,10 @@ export function SocialProofSection({
   onEarlyAccessClick,
 }: SocialProofSectionProps) {
   return (
-    <section className="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+    <section
+      id="casos-praticos"
+      className="py-16 sm:py-20 bg-white border-b border-slate-200/80"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Value & Impact Indicators Bar */}
         <div className="rounded-2xl bg-[#0B253A] text-white p-6 sm:p-8">

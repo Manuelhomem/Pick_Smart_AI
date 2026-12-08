@@ -41,6 +41,21 @@ export function FeaturesPricingSection({
   const [alertTargetEur, setAlertTargetEur] = useState<number>(195);
   const [alertSaved, setAlertSaved] = useState<boolean>(false);
 
+  const leftItem =
+    PRODUCT_SCENARIOS.find((p) => p.id === leftProductId) ??
+    PRODUCT_SCENARIOS[0];
+  const rightItem =
+    PRODUCT_SCENARIOS.find((p) => p.id === rightProductId) ??
+    PRODUCT_SCENARIOS[1];
+
+  const minAlertEur = Math.max(50, Math.round(leftItem.bestTotalPriceEur * 0.7));
+  const maxAlertEur = Math.round(leftItem.averageMarketPriceEur);
+
+  useEffect(() => {
+    setAlertTargetEur(Math.round(leftItem.bestTotalPriceEur * 0.92));
+    setAlertSaved(false);
+  }, [leftItem]);
+
   useEffect(() => {
     if (focusedScenarioId) {
       setLeftProductId(focusedScenarioId);
@@ -52,13 +67,6 @@ export function FeaturesPricingSection({
       }
     }
   }, [focusedScenarioId, rightProductId]);
-
-  const leftItem =
-    PRODUCT_SCENARIOS.find((p) => p.id === leftProductId) ??
-    PRODUCT_SCENARIOS[0];
-  const rightItem =
-    PRODUCT_SCENARIOS.find((p) => p.id === rightProductId) ??
-    PRODUCT_SCENARIOS[1];
 
   const handleSaveAlertDemo = () => {
     setAlertSaved(true);
@@ -112,7 +120,7 @@ export function FeaturesPricingSection({
                     Comparadores Estáticos
                   </th>
                   <th className="py-3.5 px-4 font-semibold min-w-[190px]">
-                    Marketplaces e Avaliações
+                    Mercados Digitais e Avaliações
                   </th>
                   <th className="py-3.5 px-4 font-semibold min-w-[190px]">
                     Assistentes IA Genéricos
@@ -307,17 +315,20 @@ export function FeaturesPricingSection({
                 <div className="flex items-center gap-3">
                   <input
                     type="range"
-                    min={Math.max(50, Math.round(leftItem.bestTotalPriceEur * 0.7))}
-                    max={Math.round(leftItem.averageMarketPriceEur)}
-                    value={alertTargetEur}
-                    onChange={(e) => setAlertTargetEur(Number(e.target.value))}
+                    min={minAlertEur}
+                    max={maxAlertEur}
+                    value={Math.min(maxAlertEur, Math.max(minAlertEur, alertTargetEur))}
+                    onChange={(e) => {
+                      setAlertTargetEur(Number(e.target.value));
+                      setAlertSaved(false);
+                    }}
                     aria-label="Valor-alvo do alerta de preço em euros"
-                    className="flex-1 accent-[#059669] cursor-pointer"
+                    className="flex-1 accent-[#059669] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] rounded"
                   />
                   <button
                     type="button"
                     onClick={handleSaveAlertDemo}
-                    className="px-3.5 py-2 text-xs font-semibold text-white bg-[#0B253A] hover:bg-[#0F3452] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-3.5 py-2 text-xs font-semibold text-white bg-[#0B253A] hover:bg-[#0F3452] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2"
                   >
                     {alertSaved ? 'Alerta simulado' : 'Testar alerta'}
                   </button>
@@ -338,7 +349,7 @@ export function FeaturesPricingSection({
                   className="w-4 h-4 text-[#059669]"
                   aria-hidden="true"
                 />
-                <span>Filtro Anti-Review Falsa & Segurança</span>
+                <span>Filtro Anti-Avaliação Falsa & Segurança</span>
               </div>
               <h3 className="font-display text-lg font-bold text-[#0B253A] mt-1.5">
                 Proteção contra manipulação e lojas duvidosas
@@ -378,8 +389,8 @@ export function FeaturesPricingSection({
               </h3>
               <p className="text-sm sm:text-base text-slate-600 mt-1.5">
                 Acesso gratuito para pesquisas diárias ou plano indicativo de
-                2,99 €/mês com monitorização avançada e filtro anti-review
-                completo.
+                2,99 €/mês com monitorização avançada e filtro anti-avaliação
+                falsa completo.
               </p>
             </div>
 
@@ -450,7 +461,11 @@ export function FeaturesPricingSection({
                       {tier.tagline}
                     </p>
 
-                    <div className="mt-6 pb-6 border-b border-current/15 flex items-baseline gap-2">
+                    <div
+                      className={`mt-6 pb-6 border-b flex items-baseline gap-2 ${
+                        tier.highlighted ? 'border-white/15' : 'border-slate-200'
+                      }`}
+                    >
                       <span className="font-mono text-3xl sm:text-4xl font-bold tabular-nums">
                         {displayedPrice === 0
                           ? '0 €'

@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   ArrowRight,
   Check,
+  Minus,
   PackageCheck,
   Search,
   ShieldCheck,
@@ -37,6 +38,15 @@ export function HeroSearchSection({
 
   const matchScenarioFromQuery = (rawQuery: string): ProductScenario => {
     const q = rawQuery.toLowerCase();
+    if (
+      q.includes('sony') ||
+      q.includes('xm5') ||
+      q.includes('auscultadores') ||
+      q.includes('áudio') ||
+      q.includes('audio')
+    ) {
+      return PRODUCT_SCENARIOS[0];
+    }
     if (
       q.includes('portátil') ||
       q.includes('portatil') ||
@@ -73,7 +83,7 @@ export function HeroSearchSection({
     if (!trimmed) {
       setSelectedScenario(PRODUCT_SCENARIOS[0]);
       setSearchInput(PRODUCT_SCENARIOS[0].queryLabel);
-      setCustomQueryNote(null);
+      setCustomQueryNote('A apresentar a recomendação em destaque: Sony WH-1000XM5.');
       return;
     }
 
@@ -178,7 +188,7 @@ export function HeroSearchSection({
                   key={scenario.id}
                   type="button"
                   onClick={() => handleSelectPreset(scenario)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors duration-150 whitespace-nowrap cursor-pointer ${
+                  className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors duration-150 max-w-full truncate sm:whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] ${
                     isSelected
                       ? 'bg-[#0B253A] text-white border-[#0B253A]'
                       : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
@@ -239,7 +249,7 @@ export function HeroSearchSection({
           <div className="px-5 sm:px-8 py-4 bg-[#F2F6FA] border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
               <span className="font-semibold text-[#0B253A]">
-                Resultado da Recomendação IA
+                Pré-visualização do MVP no Website Corporativo
               </span>
               <span aria-hidden="true">·</span>
               <span>{selectedScenario.category}</span>
@@ -250,9 +260,13 @@ export function HeroSearchSection({
               </span>
             </div>
 
-            {customQueryNote && (
+            {customQueryNote ? (
               <p className="text-xs font-medium text-[#0F3452]">
                 {customQueryNote}
+              </p>
+            ) : (
+              <p className="text-xs text-slate-500">
+                Simulação ilustrativa dos dados analisados na fase piloto
               </p>
             )}
           </div>
@@ -366,9 +380,15 @@ export function HeroSearchSection({
               {/* Transparent Justification & Review Audit */}
               <div className="space-y-5">
                 <div className="p-5 rounded-xl bg-[#F8FAFC] border border-slate-200/90">
-                  <h3 className="font-display text-sm font-bold text-[#0B253A]">
-                    {selectedScenario.explanationTitle}
-                  </h3>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-display text-sm font-bold text-[#0B253A]">
+                      {selectedScenario.explanationTitle}
+                    </h3>
+                    <span className="text-xs font-semibold text-[#059669]">
+                      Onde comprar:{' '}
+                      {selectedScenario.offers.find((o) => o.isRecommended)?.storeName}
+                    </span>
+                  </div>
                   <p className="text-sm text-slate-700 leading-relaxed mt-2">
                     {selectedScenario.explanationBody}
                   </p>
@@ -387,15 +407,60 @@ export function HeroSearchSection({
                       </li>
                     ))}
                   </ul>
+                  {/* Synthetic Pros & Cons Analysis from Audited Reviews */}
+                  <div className="mt-5 pt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <p className="text-xs font-semibold text-[#047857] mb-2">
+                        Pontos fortes confirmados
+                      </p>
+                      <ul className="space-y-1.5">
+                        {selectedScenario.pros.map((pro) => (
+                          <li
+                            key={pro}
+                            className="flex items-start gap-2 text-xs text-slate-700 leading-relaxed"
+                          >
+                            <Check
+                              className="w-3.5 h-3.5 text-[#059669] shrink-0 mt-0.5"
+                              aria-hidden="true"
+                            />
+                            <span>{pro}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <p className="text-xs font-semibold text-slate-700 mb-2">
+                        Limitações a considerar
+                      </p>
+                      <ul className="space-y-1.5">
+                        {selectedScenario.cons.map((con) => (
+                          <li
+                            key={con}
+                            className="flex items-start gap-2 text-xs text-slate-600 leading-relaxed"
+                          >
+                            <Minus
+                              className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5"
+                              aria-hidden="true"
+                            />
+                            <span>{con}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
                 </div>
 
-                {/* Review Authenticity Bar */}
+                {/* Sentiment & Review Authenticity Bar */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
                   <div>
                     <p className="text-xs font-semibold text-[#0B253A]">
-                      Auditoria Anti-Review Falsa
+                      Análise de Sentimento & Auditoria Anti-Avaliação Falsa
                     </p>
                     <p className="text-xs text-slate-600 mt-0.5">
+                      {selectedScenario.sentimentSummary}
+                    </p>
+                    <p className="text-xs text-slate-600 mt-1">
                       <span className="font-mono tabular-nums font-medium text-[#0B253A]">
                         {selectedScenario.authenticReviewSharePct}%
                       </span>{' '}
